@@ -10,9 +10,9 @@ parameters: 707658
 license: MIT
 repository: https://github.com/zmyybc/nequix-hint
 references:
-- title: NequIP: E(3)-equivariant graph neural network interatomic potentials
+- title: 'NequIP: E(3)-equivariant graph neural network interatomic potentials'
   url: https://arxiv.org/abs/2101.03164
-- title: MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking
+- title: 'MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking'
   url: https://arxiv.org/abs/2611.40407
 evaluation:
   benchmark: MatCalc-Bench
