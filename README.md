@@ -18,18 +18,19 @@ forces, stress, full Hessian) and the per-sample MatCalc-Bench predictions.
 | Parameters | 707,658 |
 | Outputs | energy, forces, stress, full Hessian (analytic, linearised) |
 | Functional | PBE |
-| Checkpoint | `models/nequix-hint.nqx` — SHA-256 `ad6050d7f682922964423ea4b655dd60f1041613393b17f5af581f1ce65132cc` (weights identical to the evaluated file; only the header was reduced) |
-| Header | `models/nequix-hint.config.json` (architecture and fixed `scale`/`shift`; training hyper-parameters removed) |
+| Checkpoint | `models/nequix-hint.nqx` — SHA-256 `61f75cdb15c2e4bdf3848b9c7471d142bc8cf6dedb33ca46a3d1c1bcc73d1b71` (weights identical to the evaluated file; only the header was reduced) |
+| Header | `models/nequix-hint.config.json` (architecture and fixed `scale`/`shift`) |
 
 ## Installation
 
-Python 3.12 is recommended (the versions below are the ones used for the evaluation).
+Python 3.12 is recommended (`requirements.txt` pins the versions used for the evaluation,
+Linux + CUDA 12; for a CPU-only install replace `jax[cuda12]` by `jax`).
 
 ```bash
 git clone https://github.com/zmyybc/nequix-hint.git
 cd nequix-hint
-pip install -r requirements.txt      # Linux + CUDA 12; CPU-only: see file header
-python validate.py                   # reproduces three reference energies (self-check)
+pip install -r requirements.txt
+python validate.py
 ```
 
 Only the pip package `nequix==0.4.5` is needed; no OpenEquivariance kernels are
@@ -38,33 +39,35 @@ Loading was additionally verified on CPU with jax 0.12.1 / equinox 0.13.8 (same 
 
 ## Usage
 
-Command line:
+Command line (`predict.py` prints energy, forces and stress; `--hessian` additionally
+saves the 3N x 3N Hessian in eV/Å²):
 
 ```bash
-python predict.py structure.cif                 # energy, forces, stress
-python predict.py structure.cif --hessian H.npy # + 3N x 3N Hessian (eV/Å²)
+python predict.py structure.cif
+python predict.py structure.cif --hessian H.npy
 ```
 
-Python / ASE:
+Python / ASE (`predict` returns a dict with `energy` in eV, `forces` in eV/Å and the
+Voigt `stress` in eV/Å³; `hessian` returns the (3N, 3N) matrix in eV/Å²):
 
 ```python
 from ase.io import read
 from predict import load_calculator, predict, hessian
 
-calc = load_calculator()                  # verifies the checkpoint SHA-256
+calc = load_calculator()
 atoms = read("structure.cif")
-atoms.calc = calc                        # plain ASE calculator
+atoms.calc = calc
 print(atoms.get_potential_energy(), atoms.get_forces(), atoms.get_stress())
 
-out = predict(atoms, calc)                # dict: energy [eV], forces [eV/Å], stress [eV/Å³, Voigt]
-H = hessian(atoms, calc)                  # (3N, 3N) Hessian in eV/Å²
+out = predict(atoms, calc)
+H = hessian(atoms, calc)
 ```
 
-MatCalc (the leaderboard run used `matcalc==0.8.0`):
+MatCalc (the leaderboard run used `matcalc==0.8.0`; the example runs the elastic-moduli task):
 
 ```bash
 pip install matcalc==0.8.0
-python matcalc_example.py --n 5           # elastic moduli on mp-pbe-elasticity-2025.3
+python matcalc_example.py --n 5
 ```
 
 ## MatCalc-Bench (PBE) results

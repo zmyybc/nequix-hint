@@ -3,7 +3,7 @@ alias: nequix-hint
 architecture: Nequix (JAX/NequIP-family E(3)-equivariant message passing)
 functional: PBE
 description: Nequix (4 layers, 89 species channels, 6 A cutoff, 707,658 parameters), pretrained on the xTB-based TBMat phonon/Hessian dataset and fine-tuned on MatPES-PBE (382,202 structures); the training protocol will be described in the paper.
-checkpoint: nequix-hint.nqx (https://github.com/zmyybc/nequix-hint, SHA-256 ad6050d7f682922964423ea4b655dd60f1041613393b17f5af581f1ce65132cc)
+checkpoint: nequix-hint.nqx (https://github.com/zmyybc/nequix-hint, SHA-256 61f75cdb15c2e4bdf3848b9c7471d142bc8cf6dedb33ca46a3d1c1bcc73d1b71)
 training_data: TBMat xTB phonon/Hessian pretraining set + MatPES-PBE full 382,202
 training_size: ~634,000 structures (TBMat) + 382,202 structures (MatPES-PBE)
 parameters: 707658

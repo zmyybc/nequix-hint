@@ -1,13 +1,7 @@
 #!/usr/bin/env python
-"""Evaluate nequix-hint on a MatCalc-Bench task with the settings of the leaderboard run.
+"""Elastic moduli of MatCalc-Bench (mp-pbe-elasticity-2025.3) with nequix-hint; needs matcalc==0.8.0.
 
-    pip install matcalc==0.8.0      # version used for the submission
-    python matcalc_example.py --n 5 # elastic moduli, mp-pbe-elasticity-2025.3 (first 5 entries)
-
-The model is an ordinary ASE calculator, so every MatCalc property calculator
-(``ElasticityCalc``, ``PhononCalc``, ``SurfaceCalc``, ...) takes it directly. The full
-12-task run used the same calls with ``matcalc==0.8.0`` and the task-specific options
-documented in the MatCalc-Bench methods; see ``results/matcalc_bench_pbe.md``.
+python matcalc_example.py --n 5
 """
 
 from __future__ import annotations

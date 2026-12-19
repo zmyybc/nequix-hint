@@ -1,4 +1,3 @@
-# Versions used for the MatCalc-Bench (PBE) evaluation: Python 3.12, Linux, CUDA 12.
 nequix==0.4.5
 jax[cuda12]==0.5.3
 equinox==0.13.1
@@ -6,6 +5,3 @@ e3nn-jax==0.20.8
 jraph==0.0.6.dev0
 ase==3.26.0
 numpy==1.26.4
-
-# CPU only: replace the jax line with  pip install jax==0.5.3
-# MatCalc-Bench reproduction (matcalc_example.py):  pip install matcalc==0.8.0

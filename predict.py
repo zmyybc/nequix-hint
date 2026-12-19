@@ -1,13 +1,8 @@
 #!/usr/bin/env python
-"""nequix-hint inference: energy, forces, stress and Hessian with the Nequix JAX backend.
+"""Energy, forces, stress and Hessian of a structure with the nequix-hint checkpoint (Nequix, JAX backend).
 
-    python predict.py structure.cif
-    python predict.py structure.xyz --json
-    python predict.py structure.cif --hessian hessian.npy
-
-The checkpoint is loaded through ``nequix.calculator.NequixCalculator`` from the pip
-package ``nequix==0.4.5`` with ``backend="jax", use_kernel=False``, which is exactly the
-code path used for the MatCalc-Bench (PBE) evaluation.
+python predict.py structure.cif
+python predict.py structure.cif --hessian hessian.npy
 """
 
 from __future__ import annotations
@@ -20,13 +15,13 @@ from pathlib import Path
 
 import numpy as np
 
-for _stream in (sys.stdout, sys.stderr):  # non-UTF-8 consoles (e.g. Windows GBK) and "Å"
+for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = Path(__file__).resolve().parent
 MODEL_PATH = HERE / "models" / "nequix-hint.nqx"
-MODEL_SHA256 = "ad6050d7f682922964423ea4b655dd60f1041613393b17f5af581f1ce65132cc"
+MODEL_SHA256 = "61f75cdb15c2e4bdf3848b9c7471d142bc8cf6dedb33ca46a3d1c1bcc73d1b71"
 EV_A3_TO_GPA = 160.21766208
 
 
@@ -41,11 +36,7 @@ def sha256_of(path: str | Path) -> str:
 def load_calculator(
     model_path: str | Path = MODEL_PATH, *, verify: bool = True, backend: str = "jax", **kwargs
 ):
-    """Return an ASE calculator holding the nequix-hint checkpoint.
-
-    ``verify`` checks the file against the SHA-256 of the checkpoint that produced the
-    MatCalc-Bench submission. Extra keyword arguments are forwarded to ``NequixCalculator``.
-    """
+    """Return an ASE calculator for the checkpoint, checked against MODEL_SHA256 unless verify=False."""
     from nequix.calculator import NequixCalculator
 
     model_path = Path(model_path)
@@ -56,7 +47,7 @@ def load_calculator(
 
 
 def predict(atoms, calc=None) -> dict:
-    """Energy (eV), forces (eV/Å) and Voigt-6 stress (eV/Å³, or ``None`` without a cell)."""
+    """Energy (eV), forces (eV/Å) and Voigt-6 stress (eV/Å³, None without a cell)."""
     calc = calc if calc is not None else load_calculator()
     atoms = atoms.copy()
     atoms.calc = calc
@@ -68,18 +59,16 @@ def predict(atoms, calc=None) -> dict:
 
 
 def hessian(atoms, calc) -> np.ndarray:
-    """Full (3N x 3N) Hessian in eV/Å² from the model's linearised second derivative."""
+    """Full (3N x 3N) Hessian in eV/Å²."""
     atoms = atoms.copy()
     atoms.calc = calc
-    h = np.asarray(calc.get_hessian(atoms))  # (N, N, 3, 3): d²E / dr_i^a dr_j^b
+    h = np.asarray(calc.get_hessian(atoms))
     n = h.shape[0]
     return h.transpose(0, 2, 1, 3).reshape(3 * n, 3 * n)
 
 
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(
-        description="Energy / forces / stress / Hessian of a structure with nequix-hint."
-    )
+    parser = argparse.ArgumentParser(description="Energy / forces / stress / Hessian of a structure with nequix-hint.")
     parser.add_argument("structure", help="structure file in any format ASE can read (cif, xyz, extxyz, ...)")
     parser.add_argument("--model", default=str(MODEL_PATH), help="checkpoint path")
     parser.add_argument("--no-verify", action="store_true", help="skip the SHA-256 check of the checkpoint")

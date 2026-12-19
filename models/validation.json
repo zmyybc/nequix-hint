@@ -1,5 +1,4 @@
 {
- "_comment": "Reference total energies (eV) computed with the evaluated checkpoint (JAX 0.5.3, CUDA, fp32). models/nequix-hint.nqx carries the same weights (byte-identical payload); only the header line was reduced.",
  "structures": {
   "wbm0": {
    "numbers": [

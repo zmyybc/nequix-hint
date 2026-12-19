@@ -1,13 +1,8 @@
 #!/usr/bin/env python
-"""Self-check for the released checkpoint.
+"""Self-check of the released checkpoint against the reference energies in models/validation.json.
 
-    python validate.py          # energies of three reference structures
-    python validate.py --fd     # + analytic Hessian vs. finite differences of the forces
-
-``models/validation.json`` stores three structures and the total energies obtained with
-this exact checkpoint file on the evaluation cluster (JAX 0.5.3, CUDA, fp32). An energy
-passes when ``|dE| < --tol + --rtol * |E_ref|`` (defaults 1e-4 eV and 1e-6: the node-to-node
-tolerance plus a margin for CPU/GPU fp32 differences, which grow with system size).
+python validate.py
+python validate.py --fd
 """
 
 from __future__ import annotations
@@ -19,7 +14,7 @@ from pathlib import Path
 
 import numpy as np
 
-for _stream in (sys.stdout, sys.stderr):  # non-UTF-8 consoles (e.g. Windows GBK) and "Å"
+for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
         _stream.reconfigure(encoding="utf-8", errors="replace")
 

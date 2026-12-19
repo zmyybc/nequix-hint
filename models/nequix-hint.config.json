@@ -1,6 +1,5 @@
 {
  "name": "nequix-hint",
- "header_note": "training hyper-parameters removed; see README",
  "atomic_numbers": [
   1,
   2,
@@ -106,5 +105,5 @@
  "shift": 0.16896262922599448,
  "scale": 0.7550322141238002,
  "avg_n_neighbors": 45.153208455487295,
- "sha256": "ad6050d7f682922964423ea4b655dd60f1041613393b17f5af581f1ce65132cc"
+ "sha256": "61f75cdb15c2e4bdf3848b9c7471d142bc8cf6dedb33ca46a3d1c1bcc73d1b71"
 }
