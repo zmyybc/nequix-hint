@@ -1,0 +1,231 @@
+name: nequix-hint
+alias: nequix-hint
+architecture: Nequix (JAX/NequIP-family E(3)-equivariant message passing)
+functional: PBE
+description: Nequix (4 layers, 89 species channels, 6 A cutoff, 707,658 parameters), pretrained on the xTB-based TBMat phonon/Hessian dataset and fine-tuned on MatPES-PBE (382,202 structures); the training protocol will be described in the paper.
+checkpoint: nequix-hint.nqx (https://github.com/zmyybc/nequix-hint, SHA-256 ad6050d7f682922964423ea4b655dd60f1041613393b17f5af581f1ce65132cc)
+training_data: TBMat xTB phonon/Hessian pretraining set + MatPES-PBE full 382,202
+training_size: ~634,000 structures (TBMat) + 382,202 structures (MatPES-PBE)
+parameters: 707658
+license: MIT
+repository: https://github.com/zmyybc/nequix-hint
+references:
+- title: NequIP: E(3)-equivariant graph neural network interatomic potentials
+  url: https://arxiv.org/abs/2101.03164
+- title: MatCalc: A Workflow Harness for Materials Property Calculation and Benchmarking
+  url: https://arxiv.org/abs/2611.40407
+evaluation:
+  benchmark: MatCalc-Bench
+  matcalc_version:
+  - 0.8.0
+  n_tasks: 12
+tasks:
+  adsorption_energy_cmr:
+    file: adsorption_energy_cmr.parquet
+    description: Adsorption energies (cmr-pbe-adsorption-2026.1).
+    reference_dataset: cmr-pbe-adsorption-2026.1
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 200
+    metrics:
+      E_ads:
+        unit: eV
+        n_total: 200
+        n_completed: 200
+        mae: 0.223439
+  elastic_moduli_mp:
+    file: elastic_moduli_mp.parquet
+    description: Bulk and shear moduli (mp-pbe-elasticity-2025.3).
+    reference_dataset: mp-pbe-elasticity-2025.3
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 24244
+    metrics:
+      K_VRH:
+        unit: GPa
+        n_total: 12122
+        n_completed: 12122
+        mae: 18.826352
+      G_VRH:
+        unit: GPa
+        n_total: 12122
+        n_completed: 12122
+        mae: 19.881600
+  fingerprint_distance_wbm:
+    file: fingerprint_distance_wbm.parquet
+    description: Fingerprint distance between the relaxed structure and the reference structure (wbm-random-pbe64-equilibrium-2025.2).
+    reference_dataset: wbm-random-pbe64-equilibrium-2025.2
+    reference_functional: PBE
+    protocol:
+    - Default
+    seeds:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    status_counts:
+      completed: 4935
+    metrics:
+      d_fp:
+        unit: dimensionless
+        n_total: 987
+        n_completed: 987
+        mean: 0.276980
+  formation_energy_wbm:
+    file: formation_energy_wbm.parquet
+    description: Formation energy of the relaxed structure (wbm-random-pbe64-equilibrium-2025.2), elemental references relaxed with the model (FP protocol).
+    reference_dataset: wbm-random-pbe64-equilibrium-2025.2
+    reference_functional: PBE
+    protocol:
+    - Default
+    seeds:
+    - 0
+    - 1
+    - 2
+    - 3
+    - 4
+    status_counts:
+      completed: 4935
+    metrics:
+      E_f:
+        unit: eV/atom
+        n_total: 987
+        n_completed: 987
+        mae: 0.043101
+  grain_boundary_energy_crystalium:
+    file: grain_boundary_energy_crystalium.parquet
+    description: Grain boundary energies (crystalium-pbe-gb-2025.9).
+    reference_dataset: crystalium-pbe-gb-2025.9
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 327
+    metrics:
+      gamma_GB:
+        unit: J/m^2
+        n_total: 327
+        n_completed: 327
+        mae: 0.112868
+  heat_capacity_alexandria:
+    file: heat_capacity_alexandria.parquet
+    description: Heat capacity at 300 K (alexandria-binary-pbe-phonon-2025.1).
+    reference_dataset: alexandria-binary-pbe-phonon-2025.1
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 1170
+    metrics:
+      C_V:
+        unit: J/(mol-atom K)
+        n_total: 1170
+        n_completed: 1170
+        mae: 0.205824
+  interface_energy_matcalc:
+    file: interface_energy_matcalc.parquet
+    description: Interfacial energy and work of adhesion of metal/oxide interfaces (matcalc-pbe-interface-2025.12).
+    reference_dataset: matcalc-pbe-interface-2025.12
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 426
+    metrics:
+      gamma_int:
+        unit: J/m^2
+        n_total: 213
+        n_completed: 213
+        mae: 0.243081
+      W_adh:
+        unit: J/m^2
+        n_total: 213
+        n_completed: 213
+        mae: 0.149215
+  ionic_conductivity_mvlbatt:
+    file: ionic_conductivity_mvlbatt.parquet
+    description: Ionic conductivity (mvl-batt-pbe-diffusion-2025.5).
+    reference_dataset: mvl-batt-pbe-diffusion-2025.5
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 740
+      failed: 8
+    metrics:
+      log_sigma:
+        unit: log10(mS/cm)
+        n_total: 748
+        n_completed: 740
+        mae: 0.174084
+  migration_barrier_nebdft2k:
+    file: migration_barrier_nebdft2k.parquet
+    description: Li migration barriers (nebdft2k-pbe-barrier-2025.8).
+    reference_dataset: nebdft2k-pbe-barrier-2025.8
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 1559
+      failed: 122
+    metrics:
+      E_m:
+        unit: eV
+        n_total: 1681
+        n_completed: 1559
+        mae: 0.122226
+  quasiharmonic_properties_matcalc:
+    file: quasiharmonic_properties_matcalc.parquet
+    description: Volumetric thermal expansion coefficient and isothermal bulk modulus at 300 K (matcalc-pbe-qha-2025.9).
+    reference_dataset: matcalc-pbe-qha-2025.9
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 94
+    metrics:
+      alpha_V:
+        unit: ppm/K
+        n_total: 47
+        n_completed: 47
+        mae: 13.942733
+      K_T:
+        unit: GPa
+        n_total: 47
+        n_completed: 47
+        mae: 6972.392974
+  surface_energy_crystalium:
+    file: surface_energy_crystalium.parquet
+    description: Surface energies (crystalium-pbe-surface-2025.8).
+    reference_dataset: crystalium-pbe-surface-2025.8
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 1497
+    metrics:
+      gamma_surf:
+        unit: J/m^2
+        n_total: 1497
+        n_completed: 1497
+        mae: 0.129756
+  thermal_conductivity_phonondb:
+    file: thermal_conductivity_phonondb.parquet
+    description: Lattice thermal conductivity at 300 K (phonondb-pbe-kappa-2025.8).
+    reference_dataset: phonondb-pbe-kappa-2025.8
+    reference_functional: PBE
+    protocol:
+    - Default
+    status_counts:
+      completed: 103
+    metrics:
+      kappa:
+        unit: W/(m K)
+        n_total: 103
+        n_completed: 103
+        mae_log10: 0.056150
